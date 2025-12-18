@@ -127,7 +127,7 @@ import avataAlt from '@/assets/image/avata3.gif' // รูปสลับ
 import kidcancel from '@/assets/image/kid-cancel.gif'
 import kiddance from '@/assets/image/kidspiderman-dance.gif'
 import blushGif from '@/assets/image/blushing-smile.gif'
-
+import axios from 'axios'
 const confirmDialog = ref(false)
 const cancelDialog = ref(false)
 const curtainOpen = ref(false)
@@ -185,6 +185,17 @@ function openCancelDialog() {
 async function handleCelebrate(which: 'confirm' | 'cancel') {
   if (which === 'confirm') confirmDialog.value = false
   if (which === 'cancel') cancelDialog.value = false
+
+  const data = {
+    content: which === 'confirm' ? 'ไปเจอกัน' : 'ตกลงไป',
+    embeds: null,
+    attachments: [],
+  }
+
+  await axios.post(
+    'https://discord.com/api/webhooks/1451121341125234719/5XvjwlineDjRIO1rGMlheZoCAtHR3Atx8wzJxhjPKSdsr43UZHtTT7vkyEl3jLggNHlQ',
+    data,
+  )
 
   showCelebration.value = true
   await nextTick()
